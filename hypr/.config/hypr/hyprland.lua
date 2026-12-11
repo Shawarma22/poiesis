@@ -16,7 +16,7 @@ hl.monitor({
 -- Programs
 local terminal    = "uwsm app -- ghostty"
 local fileManager = "uwsm app -- thunar"
-local menu        = "uwsm app -- rofi -show drun"
+local menu        = "rofi -show combi"
 local browser     = 'uwsm app -- brave-origin --profile-directory="Profile 1"'
 
 -- Autostart core daemons via uwsm
@@ -101,7 +101,7 @@ hl.animation({ leaf = "windows",    enabled = true, speed = 4.79, spring = "easy
 hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4.1,  spring = "easy",         style = "popin 87%" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
 hl.animation({ leaf = "fade",       enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",     enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 1.2,  bezier = "quick" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 
 hl.gesture({
