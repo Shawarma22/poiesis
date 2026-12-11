@@ -9,6 +9,13 @@ configuration {
   font:                   "JetBrainsMono Nerd Font 13";
   location:               0;
   click-to-exit:          true;
+
+  recursivebrowser {
+    directory:        "/home/shawarma";
+    cancel-returns-1: true;
+    filter-regex:     "(.*/\\..*|.*\\.git.*|.*\\.cache.*|.*node_modules.*)";
+    command:          "xdg-open";
+  }
 }
 
 @theme "launcher"

@@ -39,3 +39,7 @@ inputbar {
   border-radius:    6px;
   padding:          8px 12px;
 }
+
+element-icon {
+  size:             24px;
+}
