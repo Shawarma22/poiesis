@@ -4,4 +4,4 @@ configuration {
   click-to-exit: true;
 }
 
-@theme "shared"
+@theme "launcher"
