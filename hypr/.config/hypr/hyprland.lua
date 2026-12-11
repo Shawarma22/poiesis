@@ -52,6 +52,7 @@ hl.config({
         rounding_power   = 2,
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
+        dim_around       = 0.25,
         shadow = {
             enabled      = true,
             range        = 4,
@@ -189,4 +190,13 @@ hl.layer_rule({
     match        = { namespace = "^waybar$" },
     blur         = true,
     ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name         = "rofi",
+    match        = { namespace = "^rofi$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+    dim_around   = true,
+    animation    = "fade",
 })
