@@ -97,7 +97,9 @@ window#waybar {
 #network,
 #bluetooth,
 #pulseaudio,
-#backlight {
+#backlight,
+#battery,
+#custom-notification {
   padding: 0 8px;
   margin: 4px 2px;
   border-radius: 6px;
@@ -107,7 +109,9 @@ window#waybar {
 #network:hover,
 #bluetooth:hover,
 #pulseaudio:hover,
-#backlight:hover {
+#backlight:hover,
+#battery:hover,
+#custom-notification:hover {
   background-color: alpha(@surface_container_high, 0.7);
 }
 
@@ -115,6 +119,41 @@ window#waybar {
 #bluetooth.disabled,
 #pulseaudio.muted {
   color: @on_surface_variant;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @primary;
+}
+
+#battery.warning:not(.charging) {
+  color: @secondary;
+}
+
+#battery.critical:not(.charging) {
+  color: @error;
+}
+
+#custom-notification {
+  margin-right: 6px;
+  padding: 0 10px;
+}
+
+#custom-notification.notification {
+  color: @primary;
+}
+
+#tray {
+  padding: 0 8px;
+  margin: 4px 2px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
 }
 
 #bluetooth.connected {
