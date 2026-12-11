@@ -7,13 +7,21 @@
   "margin-right": 20,
   "spacing": 6,
 
-  "modules-left": ["custom/launcher"],
+  "modules-left": ["custom/launcher", "hyprland/workspaces"],
   "modules-center": ["clock"],
 
   "custom/launcher": {
     "format": "shawarma",
     "tooltip": false,
     "on-click": "uwsm app -- rofi -show drun"
+  },
+
+  "hyprland/workspaces": {
+    "format": "",
+    "on-click": "activate",
+    "persistent-workspaces": {
+      "*": 5
+    }
   },
 
   "clock": {
