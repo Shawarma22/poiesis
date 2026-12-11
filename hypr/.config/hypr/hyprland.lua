@@ -13,6 +13,8 @@ hl.monitor({
     scale    = "auto",
 })
 
+local binDir      = os.getenv("HOME") .. "/.local/bin"
+
 -- Programs
 local terminal    = "uwsm app -- ghostty"
 local fileManager = "uwsm app -- thunar"
@@ -129,8 +131,8 @@ hl.bind(mainMod .. " + Q",         hl.dsp.window.close())
 hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + V",         hl.dsp.exec_cmd("rofi-cliphist"))
-hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd("rofi-wallpaper"))
+hl.bind(mainMod .. " + V",         hl.dsp.exec_cmd(binDir .. "/rofi-cliphist"))
+hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(binDir .. "/rofi-wallpaper"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("uwsm app -- hyprlock"))
 hl.bind(mainMod .. " + F",         hl.dsp.exec_cmd("hyprctl dispatch fullscreen 0"))
 hl.bind(mainMod .. " + Space",     hl.dsp.window.float({ action = "toggle" }))
