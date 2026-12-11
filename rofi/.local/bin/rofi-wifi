@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state="$(nmcli -t -f WIFI g 2>/dev/null || nmcli radio wifi)"
+
+if [ "$state" = "disabled" ]; then
+    choice="$(printf '󰖩  turn on wifi\n' | rofi -dmenu -i -p "wifi" -theme dmenu)" || exit 0
+    [ -n "$choice" ] && nmcli radio wifi on
+    exit 0
+fi
+
+list="$(
+    nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID device wifi list --rescan auto |
+        awk -F: '$4 != "" {
+            mark = ($1 == "*") ? "󰤨" : "󰤥"
+            sec  = ($3 == "" || $3 == "--") ? "open" : $3
+            printf "%s  %s  (%s%% · %s)\n", mark, $4, $2, sec
+        }'
+)"
+
+choice="$(
+    printf '󰖪  turn off wifi\n%s\n' "$list" | rofi -dmenu -i -p "wifi" -theme dmenu
+)" || exit 0
+
+[ -z "$choice" ] && exit 0
+
+if [[ "$choice" == *"turn off wifi"* ]]; then
+    nmcli radio wifi off
+    exit 0
+fi
+
+ssid="$(printf '%s\n' "$choice" | sed -E 's/^[^ ]+  (.*)  \([0-9]+% · .*\)$/\1/')"
+[ -z "$ssid" ] && exit 0
+
+if nmcli -t -f NAME connection show | grep -Fxq "$ssid"; then
+    nmcli connection up id "$ssid"
+elif [[ "$choice" == *"· open)"* ]]; then
+    nmcli device wifi connect "$ssid"
+else
+    pass="$(rofi -dmenu -password -p "pass" -theme dmenu)" || exit 0
+    [ -n "$pass" ] && nmcli device wifi connect "$ssid" password "$pass"
+fi
