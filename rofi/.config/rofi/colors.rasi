@@ -1,16 +1,15 @@
-/* fallback palette until matugen generates colors.rasi */
 * {
-  background:             #11111be6;
-  surface:                #14141ceb;
-  surface-container:      #1e1e29eb;
-  surface-container-high: #282836f2;
-  on-surface:             #e5e5ef;
-  on-surface-variant:     #a6adc8;
-  primary:                #89b4fa;
-  primary-soft:           #89b4fa29;
-  on-primary:             #11111b;
-  secondary:              #cba6f7;
-  outline:                #45475a;
-  outline-variant:        #2b2b38a6;
-  error:                  #f38ba8;
+  background:             #161217e6;
+  surface:                #161217eb;
+  surface-container:      #231e23eb;
+  surface-container-high: #2d282ef2;
+  on-surface:             #e9e0e7;
+  on-surface-variant:     #cec3cd;
+  primary:                #e3b7f3;
+  primary-soft:           #e3b7f329;
+  on-primary:             #442254;
+  secondary:              #d4c0d7;
+  outline:                #978e97;
+  outline-variant:        #4c444da6;
+  error:                  #ffb4ab;
 }
