@@ -14,6 +14,19 @@ window#waybar {
   border-radius: 8px;
 }
 
+#custom-launcher {
+  color: @primary;
+  font-weight: 700;
+  padding: 0 12px;
+  margin: 4px 0 4px 6px;
+  border-radius: 6px;
+  transition: background-color 160ms ease;
+}
+
+#custom-launcher:hover {
+  background-color: alpha(@primary, 0.14);
+}
+
 #clock {
   padding: 0 10px;
 }
