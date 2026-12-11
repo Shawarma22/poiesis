@@ -33,6 +33,15 @@ end)
 -- Environment
 hl.env("HYPRCURSOR_SIZE", "24")
 
+local ok, theme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/colors.lua")
+if not ok then
+    theme = {
+        primary         = "rgba(89b4faee)",
+        secondary       = "rgba(cba6f7ee)",
+        outline_variant = "rgba(313244aa)",
+    }
+end
+
 -- Look and Feel
 hl.config({
     general = {
@@ -43,8 +52,8 @@ hl.config({
         allow_tearing    = false,
         layout           = "dwindle",
         col = {
-            active_border   = { colors = { "rgba(89b4faee)", "rgba(cba6f7ee)" }, angle = 45 },
-            inactive_border = "rgba(313244aa)",
+            active_border   = { colors = { theme.primary, theme.secondary }, angle = 45 },
+            inactive_border = theme.outline_variant,
         },
     },
     decoration = {
