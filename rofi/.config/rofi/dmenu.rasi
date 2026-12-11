@@ -1,0 +1,34 @@
+@import "shared.rasi"
+
+window {
+  width:            520px;
+}
+
+mainbox {
+  children:         [ "inputbar", "listview" ];
+  padding:          12px;
+  spacing:          10px;
+}
+
+inputbar {
+  children:         [ "prompt", "entry" ];
+  spacing:          8px;
+  background-color: @surface-container;
+  border:           1px solid;
+  border-color:     @outline-variant;
+  border-radius:    6px;
+  padding:          8px 12px;
+}
+
+prompt {
+  text-color:       @primary;
+}
+
+listview {
+  lines:            8;
+  columns:          1;
+}
+
+element {
+  children:         [ "element-text" ];
+}
