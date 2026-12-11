@@ -23,6 +23,7 @@ for f in "${files[@]}"; do
     if [ "$(basename "$f")" = "$choice" ]; then
         mkdir -p "$HOME/.cache"
         ln -sf "$f" "$HOME/.cache/current_wallpaper"
+        ffmpeg -y -loglevel error -i "$f" -vf "scale=250:420:force_original_aspect_ratio=increase,crop=250:420" "$HOME/.cache/current_wallpaper_rofi.png" || ln -sf "$f" "$HOME/.cache/current_wallpaper_rofi.png"
         awww img "$f" --transition-type grow --transition-fps 144 --transition-duration 1.2
         matugen image "$f" --source-color-index 0 -m dark -t "${MATUGEN_TYPE:-scheme-tonal-spot}"
         break

@@ -1,6 +1,6 @@
 configuration {
   modes:                  "combi";
-  combi-modes:            "window,drun,run,recursivebrowser";
+  combi-modes:            "window,drun,run,filebrowser";
   combi-hide-mode-prefix: true;
   show-icons:             true;
   drun-display-format:    "{name}";
@@ -11,11 +11,12 @@ configuration {
   location:               0;
   click-to-exit:          true;
 
-  recursivebrowser {
-    directory:        "/home/shawarma";
-    cancel-returns-1: true;
-    filter-regex:     "(.*/\\..*|.*\\.git.*|.*\\.cache.*|.*node_modules.*)";
-    command:          "xdg-open";
+  filebrowser {
+    directory:         "/home/shawarma";
+    directories-first: true;
+    show-hidden:       false;
+    cancel-returns-1:  true;
+    command:           "xdg-open";
   }
 }
 

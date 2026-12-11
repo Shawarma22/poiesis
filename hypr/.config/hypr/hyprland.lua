@@ -110,7 +110,9 @@ hl.animation({ leaf = "windows",    enabled = true, speed = 4.79, spring = "easy
 hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4.1,  spring = "easy",         style = "popin 87%" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
 hl.animation({ leaf = "fade",       enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",     enabled = true, speed = 1.2,  bezier = "quick" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 0.9,  bezier = "easeOutQuint" })
+hl.animation({ leaf = "fadeLayers", enabled = true, speed = 0.9,  bezier = "easeOutQuint" })
+hl.animation({ leaf = "fadeDim",    enabled = true, speed = 0.9,  bezier = "easeOutQuint" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 
 hl.gesture({

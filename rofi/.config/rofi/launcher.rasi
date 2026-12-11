@@ -13,7 +13,7 @@ mainbox {
 imagebox {
   width:            250px;
   expand:           false;
-  background-image: url("~/.cache/current_wallpaper", height);
+  background-image: url("~/.cache/current_wallpaper_rofi.png", height);
   border:           0 1px 0 0;
   border-color:     @outline-variant;
   border-radius:    8px 0 0 8px;
