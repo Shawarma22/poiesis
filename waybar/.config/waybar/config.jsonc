@@ -14,7 +14,7 @@
   "custom/launcher": {
     "format": "shawarma",
     "tooltip": false,
-    "on-click": "uwsm app -- rofi -show drun"
+    "on-click": "rofi -show combi"
   },
 
   "hyprland/workspaces": {

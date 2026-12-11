@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+while true; do
+    if ! bluetoothctl show | grep -q "Powered: yes"; then
+        choice="$(printf '󰂯  turn on bluetooth\n' | rofi -dmenu -i -p "bt" -theme dmenu)" || exit 0
+        [ -n "$choice" ] && bluetoothctl power on >/dev/null
+        exit 0
+    fi
+
+    entries="$(
+        bluetoothctl devices | while read -r _ mac name; do
+            [ -z "$mac" ] && continue
+            if bluetoothctl info "$mac" | grep -q "Connected: yes"; then
+                printf '󰂱  %s  [%s]\n' "$name" "$mac"
+            else
+                printf '󰂯  %s  [%s]\n' "$name" "$mac"
+            fi
+        done
+    )"
+
+    choice="$(
+        printf '󰂲  turn off bluetooth\n󰂰  scan (5s)\n%s\n' "$entries" |
+            rofi -dmenu -i -p "bt" -theme dmenu
+    )" || exit 0
+
+    [ -z "$choice" ] && exit 0
+
+    case "$choice" in
+        *"turn off bluetooth"*)
+            bluetoothctl power off >/dev/null
+            exit 0
+            ;;
+        *"scan (5s)"*)
+            bluetoothctl --timeout 5 scan on >/dev/null 2>&1 || true
+            ;;
+        *)
+            mac="$(printf '%s\n' "$choice" | sed -E 's/.*\[([0-9A-Fa-f:]{17})\]$/\1/')"
+            [ -z "$mac" ] && exit 0
+            if bluetoothctl info "$mac" | grep -q "Connected: yes"; then
+                bluetoothctl disconnect "$mac" >/dev/null
+            else
+                bluetoothctl connect "$mac" >/dev/null
+            fi
+            exit 0
+            ;;
+    esac
+done
