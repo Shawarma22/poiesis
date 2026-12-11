@@ -95,7 +95,9 @@ window#waybar {
 }
 
 #network,
-#bluetooth {
+#bluetooth,
+#pulseaudio,
+#backlight {
   padding: 0 8px;
   margin: 4px 2px;
   border-radius: 6px;
@@ -103,12 +105,15 @@ window#waybar {
 }
 
 #network:hover,
-#bluetooth:hover {
+#bluetooth:hover,
+#pulseaudio:hover,
+#backlight:hover {
   background-color: alpha(@surface_container_high, 0.7);
 }
 
 #network.disconnected,
-#bluetooth.disabled {
+#bluetooth.disabled,
+#pulseaudio.muted {
   color: @on_surface_variant;
 }
 
