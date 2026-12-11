@@ -65,6 +65,22 @@ window#waybar {
   box-shadow: none;
 }
 
+#mpris {
+  color: @on_surface_variant;
+  padding: 0 10px;
+  margin: 4px 2px;
+  border-radius: 6px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+#mpris.playing {
+  color: @secondary;
+}
+
+#mpris:hover {
+  background-color: alpha(@surface_container_high, 0.7);
+}
+
 #clock {
   padding: 0 10px;
 }
