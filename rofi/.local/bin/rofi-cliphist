@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+while true; do
+    set +e
+    choice="$(
+        cliphist list | rofi -dmenu \
+            -p "clip" \
+            -mesg "alt+del to remove" \
+            -theme dmenu \
+            -kb-custom-1 "Alt+Delete"
+    )"
+    rc=$?
+    set -e
+
+    case "$rc" in
+        0)
+            [ -n "$choice" ] && printf '%s\n' "$choice" | cliphist decode | wl-copy
+            exit 0
+            ;;
+        10)
+            [ -n "$choice" ] && printf '%s\n' "$choice" | cliphist delete
+            ;;
+        *)
+            exit 0
+            ;;
+    esac
+done
