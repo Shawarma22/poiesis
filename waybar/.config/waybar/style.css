@@ -93,3 +93,25 @@ window#waybar {
   background-color: alpha(@surface_container_high, 0.7);
   color: @primary;
 }
+
+#network,
+#bluetooth {
+  padding: 0 8px;
+  margin: 4px 2px;
+  border-radius: 6px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+#network:hover,
+#bluetooth:hover {
+  background-color: alpha(@surface_container_high, 0.7);
+}
+
+#network.disconnected,
+#bluetooth.disabled {
+  color: @on_surface_variant;
+}
+
+#bluetooth.connected {
+  color: @primary;
+}
