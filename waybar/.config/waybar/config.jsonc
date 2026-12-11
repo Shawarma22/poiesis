@@ -1,8 +1,8 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 42,
-  "margin-top": 0,
+  "height": 34,
+  "margin-top": 8,
   "margin-left": 20,
   "margin-right": 20,
   "spacing": 6,
