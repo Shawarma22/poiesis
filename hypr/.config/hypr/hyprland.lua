@@ -182,3 +182,11 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
+-- Layer rules
+hl.layer_rule({
+    name         = "waybar-blur",
+    match        = { namespace = "^waybar$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
