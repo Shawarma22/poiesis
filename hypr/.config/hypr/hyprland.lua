@@ -184,6 +184,14 @@ hl.window_rule({
     no_focus = true,
 })
 
+hl.window_rule({
+    name   = "float-media-viewers",
+    match  = { class = "^(.*swayimg.*|mpv)$" },
+    float  = true,
+    center = true,
+    size   = "monitor_w*0.72 monitor_h*0.72",
+})
+
 -- Layer rules
 hl.layer_rule({
     name         = "waybar-blur",
