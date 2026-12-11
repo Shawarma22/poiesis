@@ -82,5 +82,14 @@ window#waybar {
 }
 
 #clock {
-  padding: 0 10px;
+  font-weight: 600;
+  padding: 0 12px;
+  margin: 4px 0;
+  border-radius: 6px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+#clock:hover {
+  background-color: alpha(@surface_container_high, 0.7);
+  color: @primary;
 }
