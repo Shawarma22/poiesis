@@ -1,0 +1,7 @@
+configuration {
+  font:          "JetBrainsMono Nerd Font 13";
+  location:      0;
+  click-to-exit: true;
+}
+
+@theme "shared"
